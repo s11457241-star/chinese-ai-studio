@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生詞簡報生成器｜華語智慧備課平台</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Noto Sans TC", Arial, sans-serif;
+    background: #f5f6ef;
+    color: #293b32;
+    line-height: 1.7;
+}
+
+header {
+    background: #2c5e3f;
+    color: white;
+    padding: 25px 8%;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+main {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 16px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+h1 {
+    margin-bottom: 5px;
+}
+
+h2 {
+    color: #2c5e3f;
+    font-size: 21px;
+}
+
+.intro {
+    color: #e9f2e9;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 16px 0 6px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd5ca;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 15px;
+}
+
+.generate {
+    background: #2c5e3f;
+    color: white;
+    width: 100%;
+    font-weight: bold;
+}
+
+.copy {
+    background: #e8efe8;
+    color: #2c5e3f;
+}
+
+#result {
+    display: none;
+    white-space: pre-wrap;
+    background: #f7f8f3;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #dce5d9;
+    overflow-wrap: anywhere;
+}
+
+.notice {
+    background: #fff7e5;
+    border-left: 4px solid #d5a342;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    color: #777;
+    padding: 25px;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="../index.html">← 返回華語智慧備課平台</a>
+    <h1>生詞簡報生成器</h1>
+    <div class="intro">
+        輸入生詞與教學需求，快速產生華語教學簡報提示詞。
+    </div>
+</header>
+
+<main>
+
+<section class="card">
+    <h2>一、基本教學資料</h2>
+
+    <label for="words">教學生詞（必填）</label>
+    <textarea id="words" placeholder="例如：熱鬧、參加、習慣"></textarea>
+
+    <label for="level">學生華語程度</label>
+    <select id="level">
+        <option value="初級">初級</option>
+        <option value="中級">中級</option>
+        <option value="中高級">中高級</option>
+        <option value="高級">高級</option>
+    </select>
+
+    <label for="age">學生對象</label>
+    <select id="age">
+        <option value="成人華語學習者">成人華語學習者</option>
+        <option value="大學生">大學生</option>
+        <option value="兒童">兒童</option>
+        <option value="青少年">青少年</option>
+    </select>
+
+    <label for="context">課文或生活情境</label>
+    <input id="context" placeholder="例如：臺灣夜市、婚宴、校園生活">
+
+    <label for="goal">教學目標</label>
+    <textarea id="goal" placeholder="例如：學生能理解生詞意思，並運用生詞造句。"></textarea>
+</section>
+
+<section class="card">
+    <h2>二、簡報設計需求</h2>
+
+    <label for="pages">簡報頁數</label>
+    <select id="pages">
+        <option value="5頁">5頁</option>
+        <option value="8頁" selected>8頁</option>
+        <option value="10頁">10頁</option>
+        <option value="12頁">12頁</option>
+    </select>
+
+    <label for="style">簡報風格</label>
+    <select id="style">
+        <option value="活潑有趣，適合互動教學">活潑互動</option>
+        <option value="簡潔清楚，重點分明">簡潔清楚</option>
+        <option value="圖片豐富，情境式教學">圖片情境式</option>
+        <option value="正式且具有學習系統性">正式教學型</option>
+    </select>
+
+    <label for="activity">希望加入的教學活動</label>
+    <select id="activity">
+        <option value="配對遊戲">配對遊戲</option>
+        <option value="看圖猜詞">看圖猜詞</option>
+        <option value="情境造句">情境造句</option>
+        <option value="角色扮演">角色扮演</option>
+        <option value="綜合練習">綜合練習</option>
+    </select>
+</section>
+
+<section class="card">
+    <h2>三、教材與事實查核</h2>
+
+    <label for="source">教材名稱或參考資料</label>
+    <input id="source" placeholder="例如：當代中文課程 2">
+
+    <label for="page">教材頁數或資料位置</label>
+    <input id="page" placeholder="例如：第 35 頁；沒有可留空">
+
+    <label for="extra">其他補充要求</label>
+    <textarea id="extra" placeholder="例如：希望加入臺灣生活情境，避免使用太難的詞語。"></textarea>
+
+    <div class="notice">
+        提醒：請盡量提供教材或可靠參考資料。AI 生成內容仍需教師核對，不能將未查證的內容直接當成事實。
+    </div>
+
+    <button class="generate" onclick="generatePrompt()">
+        產生簡報提示詞
+    </button>
+</section>
+
+<section class="card" id="outputCard" style="display:none;">
+    <h2>四、生成結果</h2>
+    <p>以下內容可以複製到 ChatGPT 或其他 AI 工具，請 AI 協助製作簡報。</p>
+
+    <div id="result"></div>
+
+    <button class="copy" onclick="copyPrompt()">複製提示詞</button>
+</section>
+
+</main>
+
+<footer>
+    華語智慧備課平台 Chinese AI Studio
+    <br>
+    AI 輔助備課，教師仍須確認教學內容正確性。
+</footer>
+
+<script>
+function generatePrompt() {
+    const words = document.getElementById("words").value.trim();
+
+    if (!words) {
+        alert("請先輸入至少一個教學生詞！");
+        return;
+    }
+
+    const level = document.getElementById("level").value;
+    const age = document.getElementById("age").value;
+    const context = document.getElementById("context").value || "請依照生詞設計適合的生活情境";
+    const goal = document.getElementById("goal").value || "理解生詞並能在情境中正確使用";
+    const pages = document.getElementById("pages").value;
+    const style = document.getElementById("style").value;
+    const activity = document.getElementById("activity").value;
+    const source = document.getElementById("source").value || "未提供";
+    const page = document.getElementById("page").value || "未提供";
+    const extra = document.getElementById("extra").value || "無";
+
+    const prompt = `
+你是一位專業的華語文教師與教學簡報設計者。
+
+請依照以下資料，設計一份適合華語學習者的生詞教學簡報。
+
+【一、教學基本資料】
+教學生詞：${words}
+學生程度：${level}
+學生對象：${age}
+課文或生活情境：${context}
+教學目標：${goal}
+
+【二、簡報設計】
+簡報頁數：${pages}
+簡報風格：${style}
+教學活動：${activity}
+
+【三、教材參考】
+教材名稱：${source}
+教材頁數或位置：${page}
+其他要求：${extra}
+
+【四、簡報內容要求】
+1. 每個生詞需提供正確的詞性與詞義。
+2. 提供符合學生程度的自然例句。
+3. 說明生詞在生活情境中的實際用法。
+4. 必要時提供常見搭配詞及使用限制。
+5. 設計適合學生程度的圖片或情境建議。
+6. 安排能讓學生實際使用生詞的練習活動。
+7. 每一頁都要有清楚的標題與教學重點。
+8. 不要只列出詞義，要幫助學生理解並實際運用。
+
+【五、事實查核要求】
+1. 不可自行編造詞典釋義、教材內容或資料來源。
+2. 詞義與詞性應以可靠的詞典或提供的教材為依據。
+3. 如果沒有足夠資料確認某項說明，請標示「待教師查證」。
+4. 例句必須符合現代華語的自然使用習慣。
+5. 不要把不確定的文化或生活資訊寫成確定事實。
+6. 若引用資料，請提供可查證的來源名稱或網址；不可虛構網址或書目。
+7. 請區分有資料支持的內容與 AI 提出的教學建議。
+
+【六、輸出格式】
+請依照簡報頁數逐頁規劃，並使用以下格式：
+
+第 X 頁：標題
+教學內容：
+教師講解：
+圖片或視覺建議：
+學生互動：
+
+最後請另外列出：
+一、需要教師再次確認的內容
+二、使用到的參考資料
+三、適合學生課後複習的練習題
+
+請使用繁體中文，內容清楚、正確，並符合華語教學需求。
+`;
+
+    document.getElementById("result").textContent = prompt;
+    document.getElementById("outputCard").style.display = "block";
+    document.getElementById("outputCard").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function copyPrompt() {
+    const text = document.getElementById("result").textContent;
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+            alert("提示詞已複製！");
+        }).catch(() => {
+            fallbackCopy(text);
+        });
+    } else {
+        fallbackCopy(text);
+    }
+}
+
+function fallbackCopy(text) {
+    const area = document.createElement("textarea");
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+    alert("提示詞已複製！");
+}
+</script>
+
+</body>
+</html>
