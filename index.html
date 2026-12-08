@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chinese AI Studio｜華語智慧備課平台</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", sans-serif;
+            background: #F7F8F4;
+            color: #29483A;
+            line-height: 1.7;
+        }
+
+        header {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #E6EAE4;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+            color: #315C49;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #52685B;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 90px 20px;
+            background: #E8F0E9;
+        }
+
+        .hero small {
+            letter-spacing: 3px;
+            color: #64836D;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            margin: 20px 0;
+            line-height: 1.4;
+        }
+
+        .hero p {
+            color: #68796D;
+            max-width: 550px;
+            margin: 0 auto 28px;
+        }
+
+        .hero a {
+            display: inline-block;
+            background: #315C49;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .tools {
+            padding: 70px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            margin: 10px;
+        }
+
+        .section-title p {
+            color: #829087;
+        }
+
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px 20px;
+            border-radius: 13px;
+            border: 1px solid #E6EAE4;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px #00000010;
+        }
+
+        .icon {
+            font-size: 30px;
+        }
+
+        .card h3 {
+            font-size: 17px;
+            margin: 12px 0 8px;
+        }
+
+        .card p {
+            color: #7A887F;
+            font-size: 13px;
+            min-height: 48px;
+        }
+
+        .status {
+            display: inline-block;
+            background: #EDF3ED;
+            color: #52745D;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-top: 15px;
+        }
+
+        .about {
+            background: #315C49;
+            color: white;
+            text-align: center;
+            padding: 65px 15%;
+        }
+
+        .about p {
+            color: #DCE8DF;
+            margin-top: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #89958C;
+            font-size: 12px;
+        }
+
+        @media (max-width: 850px) {
+            .tool-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .tool-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            nav a {
+                margin-left: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">中文 AI STUDIO</div>
+    <nav>
+        <a href="#home">首頁</a>
+        <a href="#tools">教學工具</a>
+        <a href="#about">關於平台</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <small>AI POWERED CHINESE TEACHING</small>
+
+    <h1>讓華語備課，<br>變得更簡單。</h1>
+
+    <p>
+        結合 AI 科技與華語教學專業，
+        從生詞、語法到課堂活動，
+        打造更有效率的智慧備課平台。
+    </p>
+
+    <a href="#tools">開始使用工具 →</a>
+</section>
+
+<section class="tools" id="tools">
+
+    <div class="section-title">
+        <p>TEACHING TOOLS</p>
+        <h2>華語教學工具</h2>
+        <p>選擇需要的工具，開始準備你的課程。</p>
+    </div>
+
+    <div class="tool-grid">
+
+        <div class="card">
+            <div class="icon">📚</div>
+            <h3>生詞簡報生成器</h3>
+            <p>快速規劃生詞教學內容與簡報提示詞。</p>
+            <span class="status">準備開發</span>
+        </div>
+
+        <div class="card">
+            <div class="icon">✏️</div>
+            <h3>語法簡報生成器</h3>
+            <p>依據語法點產生教學架構與例句。</p>
+            <span class="status">準備開發</span>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎨</div>
+            <h3>生詞視覺生成器</h3>
+            <p>協助製作生詞示意圖與影片素材。</p>
+            <span class="status">準備開發</span>
+        </div>
+
+        <div class="card">
+            <div class="icon">📖</div>
+            <h3>教材比對資料庫</h3>
+            <p>查詢教材與華語文能力分級資訊。</p>
+            <span class="status">準備開發</span>
+        </div>
+
+        <div class="card">
+            <div class="icon">👥</div>
+            <h3>資訊差工作單</h3>
+            <p>設計促進學生互動的溝通任務。</p>
+            <span class="status">準備開發</span>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎧</div>
+            <h3>華語發音診斷</h3>
+            <p>針對常見發音問題設計練習。</p>
+            <span class="status">特色工具</span>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔤</div>
+            <h3>漢字部件教學</h3>
+            <p>拆解漢字結構並產生教學活動。</p>
+            <span class="status">特色工具</span>
+        </div>
+
+        <div class="card">
+            <div class="icon">📝</div>
+            <h3>閱讀理解生成器</h3>
+            <p>依照學生程度產生閱讀理解練習。</p>
+            <span class="status">準備開發</span>
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2>讓科技成為華語教學的好幫手</h2>
+    <p>
+        透過 AI 輔助教學設計，
+        協助教師減少備課時間，
+        將更多心力放在學生的學習需求上。
+    </p>
+</section>
+
+<footer>
+    Chinese AI Studio｜華語智慧備課平台
+</footer>
+
+</body>
+</html>
