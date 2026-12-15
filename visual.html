@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>視覺教材生成工具｜Chinese AI Studio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,"Noto Sans TC",sans-serif;background:#f7f5ed;color:#304b3b;line-height:1.7;padding:25px}
+.container{max-width:850px;margin:auto}
+header{text-align:center;padding:35px 15px}
+header h1{font-size:30px;margin-bottom:10px}
+header p{color:#718274}
+.card{background:white;padding:28px;border-radius:16px;margin:15px 0;box-shadow:0 3px 14px #304b3b12}
+label{display:block;font-weight:bold;margin:15px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd5ca;border-radius:8px;font-size:15px;background:#fff}
+textarea{min-height:90px;resize:vertical}
+button{background:#365b45;color:white;border:0;border-radius:8px;padding:13px 22px;font-size:16px;cursor:pointer;margin-top:18px}
+button:hover{background:#244331}
+#output{min-height:200px;white-space:pre-wrap;background:#f2f5ef;padding:18px;border-radius:10px;margin-top:15px}
+.note{font-size:14px;color:#718274;margin-top:12px}
+a{color:#365b45}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>視覺教材生成工具</h1>
+<p>Chinese AI Studio｜華語智慧備課平台</p>
+<p>協助教師設計華語課程使用的圖片與影片生成提示詞</p>
+</header>
+
+<div class="card">
+<h2>一、教材基本設定</h2>
+
+<label for="level">學生程度</label>
+<select id="level">
+<option>初級</option>
+<option>中級</option>
+<option>高級</option>
+<option>依教師指定程度</option>
+</select>
+
+<label for="topic">教材主題</label>
+<input id="topic" placeholder="例如：夜市購物、交通、日常生活">
+
+<label for="vocab">目標詞彙</label>
+<textarea id="vocab" placeholder="例如：夜市、價錢、便宜、買東西"></textarea>
+
+<label for="scene">希望呈現的情境</label>
+<textarea id="scene" placeholder="例如：兩位學生在臺灣夜市購買小吃"></textarea>
+
+<label for="type">視覺教材類型</label>
+<select id="type">
+<option>教學圖片</option>
+<option>情境插圖</option>
+<option>連續情境圖片</option>
+<option>短影片</option>
+<option>圖片與影片皆需要</option>
+</select>
+
+<label for="style">視覺風格</label>
+<select id="style">
+<option>簡潔教材插畫</option>
+<option>寫實生活照片風格</option>
+<option>可愛卡通風格</option>
+<option>扁平化資訊插畫</option>
+<option>教師自行決定</option>
+</select>
+
+<label for="purpose">教學用途</label>
+<select id="purpose">
+<option>生詞教學</option>
+<option>情境對話</option>
+<option>口說活動</option>
+<option>文化介紹</option>
+<option>課堂暖身活動</option>
+</select>
+
+<button onclick="generate()">產生視覺教材提示詞</button>
+</div>
+
+<div class="card">
+<h2>二、生成結果</h2>
+<p>以下內容是可複製到外部 AI 圖片或影片工具使用的提示詞。</p>
+<div id="output">填寫上方資料後，按下「產生視覺教材提示詞」。</div>
+<button onclick="copyText()">複製提示詞</button>
+<p class="note">提醒：本工具負責整理提示詞，不會直接生成圖片或影片。生成後請教師檢查畫面中的文字、文化細節與情境是否正確。</p>
+</div>
+
+<p style="text-align:center;margin:25px">
+<a href="../index.html">← 返回首頁</a>
+</p>
+</div>
+
+<script>
+function generate(){
+const level=document.getElementById("level").value;
+const topic=document.getElementById("topic").value.trim();
+const vocab=document.getElementById("vocab").value.trim();
+const scene=document.getElementById("scene").value.trim();
+const type=document.getElementById("type").value;
+const style=document.getElementById("style").value;
+const purpose=document.getElementById("purpose").value;
+
+if(!topic||!scene){
+alert("請至少填寫教材主題和希望呈現的情境！");
+return;
+}
+
+const prompt=`請協助我設計華語教學使用的視覺教材生成提示詞。
+
+【教材設定】
+學生程度：${level}
+教材主題：${topic}
+目標詞彙：${vocab||"請依主題建議，但不可任意編造詞義"}
+情境：${scene}
+教材類型：${type}
+視覺風格：${style}
+教學用途：${purpose}
+
+【設計要求】
+1. 畫面內容符合華語學習者的程度與理解能力。
+2. 情境自然、容易辨識，能清楚呈現教學重點。
+3. 若涉及臺灣文化或生活場景，請呈現合理且符合實際情況的內容。
+4. 人物動作、物品與場景應符合日常生活邏輯。
+5. 若圖片需要出現中文文字，請避免產生錯別字；必要時建議先生成不含文字的圖片，再由教師自行加上文字。
+6. 若為影片，請清楚描述人物、場景、動作與畫面變化。
+7. 不要自行加入沒有根據的文化知識或語言解釋。
+8. 最後請提供一段可直接複製到 AI 圖片或影片生成工具使用的完整提示詞。
+
+請以教師備課與華語教學為主要目的。`;
+
+document.getElementById("output").textContent=prompt;
+}
+
+function copyText(){
+const text=document.getElementById("output").textContent;
+if(!text||text.startsWith("填寫上方")){
+alert("請先產生提示詞！");
+return;
+}
+navigator.clipboard.writeText(text).then(()=>{
+alert("提示詞已複製！");
+}).catch(()=>{
+alert("複製功能無法使用，請手動選取文字複製。");
+});
+}
+</script>
+</body>
+</html>
