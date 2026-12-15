@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>語法簡報生成器｜華語智慧備課平台</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Noto Sans TC", Arial, sans-serif;
+    background: #f5f6ef;
+    color: #293b32;
+    line-height: 1.7;
+}
+
+header {
+    background: #2c5e3f;
+    color: white;
+    padding: 25px 8%;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+main {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 16px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+h1 {
+    margin-bottom: 5px;
+}
+
+h2 {
+    color: #2c5e3f;
+    font-size: 21px;
+}
+
+.intro {
+    color: #e9f2e9;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 16px 0 6px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd5ca;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 15px;
+}
+
+.generate {
+    background: #2c5e3f;
+    color: white;
+    width: 100%;
+    font-weight: bold;
+}
+
+.copy {
+    background: #e8efe8;
+    color: #2c5e3f;
+}
+
+#result {
+    display: none;
+    white-space: pre-wrap;
+    background: #f7f8f3;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #dce5d9;
+    overflow-wrap: anywhere;
+}
+
+.notice {
+    background: #fff7e5;
+    border-left: 4px solid #d5a342;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    color: #777;
+    padding: 25px;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="../index.html">← 返回華語智慧備課平台</a>
+    <h1>語法簡報生成器</h1>
+    <div class="intro">
+        輸入語法教學重點，快速規劃華語語法簡報。
+    </div>
+</header>
+
+<main>
+
+<section class="card">
+    <h2>一、基本教學資料</h2>
+
+    <label for="grammar">教學語法點（必填）</label>
+    <input id="grammar" placeholder="例如：一邊……一邊……">
+
+    <label for="structure">語法結構或使用規則</label>
+    <textarea id="structure" placeholder="例如：主語＋一邊＋動詞＋一邊＋動詞"></textarea>
+
+    <label for="level">學生華語程度</label>
+    <select id="level">
+        <option value="初級">初級</option>
+        <option value="中級">中級</option>
+        <option value="中高級">中高級</option>
+        <option value="高級">高級</option>
+    </select>
+
+    <label for="age">學生對象</label>
+    <select id="age">
+        <option value="成人華語學習者">成人華語學習者</option>
+        <option value="大學生">大學生</option>
+        <option value="兒童">兒童</option>
+        <option value="青少年">青少年</option>
+    </select>
+
+    <label for="context">教學情境</label>
+    <input id="context" placeholder="例如：日常生活、校園、餐廳">
+
+    <label for="goal">教學目標</label>
+    <textarea id="goal" placeholder="例如：學生能理解並使用一邊……一邊……描述同時進行的動作。"></textarea>
+</section>
+
+<section class="card">
+    <h2>二、語法教學設計</h2>
+
+    <label for="focus">主要教學重點</label>
+    <select id="focus">
+        <option value="語法結構與基本用法">語法結構與基本用法</option>
+        <option value="語法比較與辨析">語法比較與辨析</option>
+        <option value="常見錯誤與修正">常見錯誤與修正</option>
+        <option value="生活情境中的實際運用">生活情境中的實際運用</option>
+        <option value="以上皆包含">以上皆包含</option>
+    </select>
+
+    <label for="practice">希望安排的練習活動</label>
+    <select id="practice">
+        <option value="句型填空">句型填空</option>
+        <option value="正誤判斷與改錯">正誤判斷與改錯</option>
+        <option value="句子重組">句子重組</option>
+        <option value="情境對話">情境對話</option>
+        <option value="看圖造句">看圖造句</option>
+        <option value="綜合練習">綜合練習</option>
+    </select>
+
+    <label for="pages">簡報頁數</label>
+    <select id="pages">
+        <option value="5頁">5頁</option>
+        <option value="8頁" selected>8頁</option>
+        <option value="10頁">10頁</option>
+        <option value="12頁">12頁</option>
+    </select>
+
+    <label for="style">簡報風格</label>
+    <select id="style">
+        <option value="活潑有趣，適合互動教學">活潑互動</option>
+        <option value="簡潔清楚，重點分明">簡潔清楚</option>
+        <option value="情境式教學，搭配圖片">情境圖片式</option>
+        <option value="正式且具有教學系統性">正式教學型</option>
+    </select>
+</section>
+
+<section class="card">
+    <h2>三、教材參考與事實查核</h2>
+
+    <label for="source">教材名稱或參考資料</label>
+    <input id="source" placeholder="例如：當代中文課程 2">
+
+    <label for="page">教材頁數或資料位置</label>
+    <input id="page" placeholder="例如：第 35 頁；沒有可留空">
+
+    <label for="extra">其他補充要求</label>
+    <textarea id="extra" placeholder="例如：請比較容易混淆的句型，並提供自然的例句。"></textarea>
+
+    <div class="notice">
+        語法規則可能因語境而有所不同。請以可靠的語法資料及教材為依據，並由教師確認生成內容。
+    </div>
+
+    <button class="generate" onclick="generatePrompt()">
+        產生語法簡報提示詞
+    </button>
+</section>
+
+<section class="card" id="outputCard" style="display:none;">
+    <h2>四、生成結果</h2>
+    <p>複製以下提示詞，即可交給 AI 協助製作語法教學簡報。</p>
+
+    <div id="result"></div>
+
+    <button class="copy" onclick="copyPrompt()">複製提示詞</button>
+</section>
+
+</main>
+
+<footer>
+    華語智慧備課平台 Chinese AI Studio
+    <br>
+    AI 輔助備課，教師仍須確認教學內容正確性。
+</footer>
+
+<script>
+function generatePrompt() {
+    const grammar = document.getElementById("grammar").value.trim();
+
+    if (!grammar) {
+        alert("請先輸入教學語法點！");
+        return;
+    }
+
+    const structure = document.getElementById("structure").value || "請依可靠語法資料確認";
+    const level = document.getElementById("level").value;
+    const age = document.getElementById("age").value;
+    const context = document.getElementById("context").value || "日常生活";
+    const goal = document.getElementById("goal").value || "理解並正確運用目標語法";
+    const focus = document.getElementById("focus").value;
+    const practice = document.getElementById("practice").value;
+    const pages = document.getElementById("pages").value;
+    const style = document.getElementById("style").value;
+    const source = document.getElementById("source").value || "未提供";
+    const page = document.getElementById("page").value || "未提供";
+    const extra = document.getElementById("extra").value || "無";
+
+    const prompt = `
+你是一位專業的華語文教師與語法教學設計者。
+
+請根據以下資料，設計一份華語語法教學簡報。
+
+【一、教學基本資料】
+目標語法：${grammar}
+語法結構或規則：${structure}
+學生程度：${level}
+學生對象：${age}
+教學情境：${context}
+教學目標：${goal}
+
+【二、教學設計】
+主要教學重點：${focus}
+練習活動：${practice}
+簡報頁數：${pages}
+簡報風格：${style}
+
+【三、教材參考】
+教材名稱：${source}
+教材頁數或資料位置：${page}
+其他要求：${extra}
+
+【四、語法教學內容】
+1. 清楚說明目標語法的結構與基本意義。
+2. 提供符合學生程度的自然例句。
+3. 說明語法在不同情境中的使用方式。
+4. 視需要比較相近或容易混淆的語法。
+5. 提供正確與不恰當的句子，並說明差異。
+6. 整理學生可能出現的錯誤及修正方式。
+7. 設計由簡單到進階的練習。
+8. 安排能讓學生實際溝通的活動。
+
+【五、事實查核要求】
+1. 不可自行編造語法規則或語言學理論。
+2. 不可將個別語境中的用法說成所有情況都適用。
+3. 例句必須符合現代華語的自然使用習慣。
+4. 若句子不自然或不合語法，必須清楚說明原因。
+5. 若不同語法資料有不同分析，請標示差異，不可自行假裝只有一種說法。
+6. 沒有可靠依據的內容請標示「待教師查證」。
+7. 不可虛構書籍、教材頁碼、研究者或網址。
+8. 請區分語法事實與教學設計建議。
+
+【六、輸出格式】
+請依照指定頁數逐頁設計：
+
+第 X 頁：標題
+教學內容：
+教師講解：
+例句：
+圖片或情境建議：
+學生互動：
+
+最後另外整理：
+一、目標語法的重點摘要
+二、學生常見錯誤與修正
+三、參考資料及需要教師查證的內容
+四、課堂練習及參考答案
+
+請使用繁體中文，語言自然，符合華語教學需求。
+`;
+
+    document.getElementById("result").textContent = prompt;
+    document.getElementById("outputCard").style.display = "block";
+    document.getElementById("outputCard").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function copyPrompt() {
+    const text = document.getElementById("result").textContent;
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+            alert("提示詞已複製！");
+        }).catch(() => {
+            fallbackCopy(text);
+        });
+    } else {
+        fallbackCopy(text);
+    }
+}
+
+function fallbackCopy(text) {
+    const area = document.createElement("textarea");
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+    alert("提示詞已複製！");
+}
+</script>
+
+</body>
+</html>
