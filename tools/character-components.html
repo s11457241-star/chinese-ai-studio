@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>漢字部件教學設計器</title>
+<style>
+:root {
+  --green:#2c5e3f;
+  --cream:#f7f5ed;
+  --light:#e8eee7;
+  --text:#29352d;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  padding:30px 16px;
+  background:var(--cream);
+  color:var(--text);
+  font-family:Arial,"Noto Sans TC",sans-serif;
+}
+.container {
+  max-width:850px;
+  margin:auto;
+  padding:30px;
+  background:white;
+  border-radius:18px;
+  box-shadow:0 5px 22px #0000000c;
+}
+h1 { color:var(--green); }
+.subtitle { color:#68766c; line-height:1.7; }
+label {
+  display:block;
+  margin:17px 0 7px;
+  font-weight:bold;
+}
+input,select,textarea {
+  width:100%;
+  padding:12px;
+  border:1px solid #d5ddd5;
+  border-radius:9px;
+  font-size:15px;
+  background:white;
+}
+textarea { min-height:85px; resize:vertical; }
+button {
+  border:0;
+  border-radius:9px;
+  padding:12px 20px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:18px;
+}
+.primary { background:var(--green); color:white; }
+.secondary { background:var(--light); color:var(--green); }
+.output {
+  margin-top:24px;
+  padding:20px;
+  border-radius:12px;
+  background:#f5f7f3;
+  border:1px solid #dce5dc;
+  white-space:pre-wrap;
+  line-height:1.8;
+  min-height:100px;
+  overflow-wrap:anywhere;
+}
+.note {
+  margin-top:20px;
+  padding:13px;
+  background:#fff8e8;
+  border-radius:9px;
+  color:#725d31;
+  font-size:13px;
+  line-height:1.7;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>漢字部件教學設計器</h1>
+  <p class="subtitle">
+    Chinese Character Components Teaching Designer｜透過部件觀察、字形分析及遊戲活動，幫助學生認識漢字。
+  </p>
+
+  <label>教學漢字</label>
+  <input id="characters" placeholder="例如：休、明、好、河、媽">
+
+  <label>學生華語程度</label>
+  <select id="level">
+    <option>零基礎入門</option>
+    <option>初級</option>
+    <option>中級</option>
+    <option>高級</option>
+  </select>
+
+  <label>學習者背景</label>
+  <input id="learner" placeholder="例如：沒有漢字基礎的外籍學生">
+
+  <label>教學重點</label>
+  <select id="focus">
+    <option>認識漢字部件</option>
+    <option>觀察字形結構</option>
+    <option>部件辨識與分類</option>
+    <option>部件組字練習</option>
+    <option>形近字比較</option>
+    <option>綜合練習</option>
+  </select>
+
+  <label>活動類型</label>
+  <select id="activity">
+    <option>部件配對遊戲</option>
+    <option>找出指定部件</option>
+    <option>漢字拼圖</option>
+    <option>小組競賽</option>
+    <option>形近字辨識</option>
+    <option>闖關活動</option>
+    <option>綜合遊戲</option>
+  </select>
+
+  <label>預計教學時間</label>
+  <select id="duration">
+    <option>10分鐘</option>
+    <option>15分鐘</option>
+    <option>20分鐘</option>
+    <option>30分鐘</option>
+    <option>40分鐘</option>
+  </select>
+
+  <label>教材或教師提供的部件資料</label>
+  <textarea id="components" placeholder="例如：休＝亻＋木（請依教材採用的分析方式確認）"></textarea>
+
+  <label>其他教學需求</label>
+  <textarea id="extra" placeholder="例如：希望有小組競賽、學習單、教師參考答案"></textarea>
+
+  <button class="primary" onclick="generate()">產生部件教學提示詞</button>
+  <button class="secondary" onclick="copyOutput()">複製提示詞</button>
+
+  <div class="output" id="output">填寫上方資料後，按下「產生部件教學提示詞」，即可產生備課提示詞。</div>
+
+  <div class="note">
+    注意：本工具產生的是教學設計提示詞，不會自動查證文字學資料。漢字部件分析、部首、字形結構及字源說明，必須依可靠字典或教材確認，不可將所有字形拆分都當成正式文字學分析。
+  </div>
+</div>
+
+<script>
+function generate() {
+  const get = id => document.getElementById(id).value.trim();
+
+  const characters = get("characters");
+  const level = get("level");
+  const learner = get("learner");
+  const focus = get("focus");
+  const activity = get("activity");
+  const duration = get("duration");
+  const components = get("components");
+  const extra = get("extra");
+
+  if (!characters) {
+    document.getElementById("output").textContent =
+      "請先填寫「教學漢字」，再產生提示詞。";
+    return;
+  }
+
+  const prompt = `你是一位具備華語文教學與漢字教學知識的教師，請設計一份漢字部件教學活動。
+
+【教學設定】
+教學漢字：${characters}
+學生程度：${level}
+學習者背景：${learner || "未指定"}
+教學重點：${focus}
+活動類型：${activity}
+教學時間：${duration}
+教師提供的部件資料：${components || "未提供，請先列出待確認的分析，不要自行斷定"}
+其他需求：${extra || "無"}
+
+【設計要求】
+1. 設定清楚、符合學生程度的學習目標。
+2. 逐字整理教學漢字的部件與字形結構。
+3. 說明學生可以觀察到的字形特徵。
+4. 設計由簡單到困難的部件辨識練習。
+5. 安排適合學生程度的課堂活動或競賽遊戲。
+6. 提供教師操作步驟、學生任務及活動時間。
+7. 設計至少五題練習題，並附上參考答案。
+8. 提供學生容易混淆的地方與教師引導方式。
+9. 若有形近字比較，請說明字形差異。
+10. 活動內容必須能在指定時間內完成。
+
+【事實查核要求】
+1. 不可隨意拆解漢字或編造部件。
+2. 必須區分部件、部首及一般字形結構。
+3. 不可將現代字形的拆分直接當成文字字源。
+4. 若部件分析有不同說法，請列出差異並標示「需教師確認」。
+5. 不得編造字典、研究資料或教材出處。
+6. 教師已提供的部件資料應優先作為設計依據，但仍須提醒教師確認其正確性。
+
+【請依照以下格式輸出】
+一、教學目標
+二、漢字與部件分析表
+三、教師講解重點
+四、課堂活動流程
+五、學生練習題
+六、參考答案
+七、常見錯誤與教學提醒
+八、教師事實查核清單
+
+請使用繁體中文，內容具體、清楚，讓教師可以直接修改後用於華語課堂。`;
+
+  document.getElementById("output").textContent = prompt;
+}
+
+function copyOutput() {
+  const text = document.getElementById("output").textContent;
+
+  if (!text || text.includes("填寫上方資料")) {
+    alert("請先產生提示詞！");
+    return;
+  }
+
+  navigator.clipboard.writeText(text)
+    .then(() => alert("已複製提示詞！"))
+    .catch(() => alert("複製失敗，請手動選取文字複製。"));
+}
+</script>
+</body>
+</html>
