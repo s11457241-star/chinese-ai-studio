@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>華語發音練習設計器</title>
+<style>
+:root {
+  --green:#2c5e3f;
+  --cream:#f7f5ed;
+  --light:#e8eee7;
+  --text:#29352d;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  padding:30px 16px;
+  background:var(--cream);
+  color:var(--text);
+  font-family:Arial,"Noto Sans TC",sans-serif;
+}
+.container {
+  max-width:850px;
+  margin:auto;
+  padding:30px;
+  background:white;
+  border-radius:18px;
+  box-shadow:0 5px 22px #0000000c;
+}
+h1 { color:var(--green); }
+.subtitle { color:#68766c; line-height:1.6; }
+label {
+  display:block;
+  margin:17px 0 7px;
+  font-weight:bold;
+}
+input,select,textarea {
+  width:100%;
+  padding:12px;
+  border:1px solid #d5ddd5;
+  border-radius:9px;
+  font-size:15px;
+  background:white;
+}
+textarea { min-height:85px; resize:vertical; }
+button {
+  border:0;
+  border-radius:9px;
+  padding:12px 20px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:18px;
+}
+.primary { background:var(--green); color:white; }
+.secondary { background:var(--light); color:var(--green); }
+.output {
+  margin-top:24px;
+  padding:20px;
+  border-radius:12px;
+  background:#f5f7f3;
+  border:1px solid #dce5dc;
+  white-space:pre-wrap;
+  line-height:1.8;
+  min-height:100px;
+  overflow-wrap:anywhere;
+}
+.note {
+  margin-top:20px;
+  padding:13px;
+  background:#fff8e8;
+  border-radius:9px;
+  color:#725d31;
+  font-size:13px;
+  line-height:1.7;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>華語發音練習設計器</h1>
+  <p class="subtitle">
+    Chinese Pronunciation Practice Designer｜依照學習者背景與發音目標，設計適合的華語發音練習活動。
+  </p>
+
+  <label>學生母語背景</label>
+  <input id="native" placeholder="例如：越南語、日語、英語">
+
+  <label>學生華語程度</label>
+  <select id="level">
+    <option>零基礎入門</option>
+    <option>初級</option>
+    <option>中級</option>
+    <option>高級</option>
+  </select>
+
+  <label>練習項目</label>
+  <select id="target">
+    <option>聲母</option>
+    <option>韻母</option>
+    <option>聲調</option>
+    <option>聲母與韻母</option>
+    <option>整體音節</option>
+    <option>連續語流與變調</option>
+  </select>
+
+  <label>想練習的發音內容</label>
+  <input id="content" placeholder="例如：ㄓ、ㄔ、ㄕ；ㄩ與ㄨ；第二聲與第三聲">
+
+  <label>學生常見的發音困難</label>
+  <textarea id="problem" placeholder="例如：容易混淆ㄓ和ㄗ，或無法穩定發出第三聲"></textarea>
+
+  <label>練習活動類型</label>
+  <select id="activity">
+    <option>聽辨與選擇</option>
+    <option>最小對立詞練習</option>
+    <option>跟讀與模仿</option>
+    <option>看圖說詞</option>
+    <option>句子朗讀</option>
+    <option>遊戲式發音活動</option>
+    <option>綜合練習</option>
+  </select>
+
+  <label>預計練習時間</label>
+  <select id="duration">
+    <option>5分鐘</option>
+    <option>10分鐘</option>
+    <option>15分鐘</option>
+    <option>20分鐘</option>
+    <option>30分鐘</option>
+  </select>
+
+  <label>其他教學需求</label>
+  <textarea id="extra" placeholder="例如：需要注音標示、練習題答案、適合初學者的簡單詞語"></textarea>
+
+  <button class="primary" onclick="generate()">產生發音練習提示詞</button>
+  <button class="secondary" onclick="copyOutput()">複製提示詞</button>
+
+  <div class="output" id="output">填寫上方資料後，按下「產生發音練習提示詞」，即可產生備課提示詞。</div>
+
+  <div class="note">
+    注意：本工具是發音教學活動設計器，不具備錄音辨識或自動發音評分功能。學生實際發音仍須由教師聆聽與確認，不能只依母語背景推斷個別學生的錯誤。
+  </div>
+</div>
+
+<script>
+function generate() {
+  const get = id => document.getElementById(id).value.trim();
+
+  const native = get("native");
+  const level = get("level");
+  const target = get("target");
+  const content = get("content");
+  const problem = get("problem");
+  const activity = get("activity");
+  const duration = get("duration");
+  const extra = get("extra");
+
+  if (!content) {
+    document.getElementById("output").textContent =
+      "請先填寫「想練習的發音內容」。";
+    return;
+  }
+
+  const prompt = `你是一位具備第二語言教學知識的華語教師，請設計一份有系統的華語發音練習活動。
+
+【學生背景】
+學生母語：${native || "未指定"}
+華語程度：${level}
+練習項目：${target}
+發音內容：${content}
+學生可能遇到的困難：${problem || "尚未提供，請勿自行假設"}
+活動類型：${activity}
+練習時間：${duration}
+其他需求：${extra || "無"}
+
+【設計要求】
+1. 說明本次練習的教學目標。
+2. 用簡單清楚的方式說明練習發音的重點。
+3. 設計由簡單到困難的練習步驟。
+4. 提供至少五題適合學生程度的練習題。
+5. 若適合，加入詞語對比、聽辨或句子練習。
+6. 提供每一題的參考答案。
+7. 說明教師如何示範、帶讀及糾正學生。
+8. 提供學生容易混淆時的提醒方式。
+9. 活動必須符合指定的練習時間。
+10. 避免一次加入太多尚未學過的詞語。
+
+【事實查核要求】
+1. 注音、拼音、聲母、韻母及聲調標示必須正確。
+2. 不得只根據學生母語就認定學生一定有某種發音錯誤。
+3. 不確定的語音分析必須標示「需教師確認」。
+4. 不得編造語音學研究或教材出處。
+5. 若設計最小對立詞，必須確認兩個詞的發音差異符合練習目標。
+6. 請區分標準發音知識與教師提供的個別學生錯誤紀錄。
+
+【請依照以下格式輸出】
+一、教學目標
+二、發音重點說明
+三、教師示範方式
+四、學生練習題
+五、參考答案
+六、課堂活動流程
+七、常見錯誤與糾音建議
+八、教師檢核提醒
+
+請使用繁體中文，內容清楚、具體，方便華語教師直接拿來備課。`;
+
+  document.getElementById("output").textContent = prompt;
+}
+
+function copyOutput() {
+  const text = document.getElementById("output").textContent;
+
+  if (!text || text.includes("填寫上方資料")) {
+    alert("請先產生提示詞！");
+    return;
+  }
+
+  navigator.clipboard.writeText(text)
+    .then(() => alert("已複製提示詞！"))
+    .catch(() => alert("複製失敗，請手動選取文字複製。"));
+}
+</script>
+</body>
+</html>
