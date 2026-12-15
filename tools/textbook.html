@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教材比對資料庫｜華語智慧備課平台</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Noto Sans TC", Arial, sans-serif;
+    background: #f5f6ef;
+    color: #293b32;
+    line-height: 1.7;
+}
+
+header {
+    background: #2c5e3f;
+    color: white;
+    padding: 25px 8%;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+main {
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 16px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+h2 {
+    color: #2c5e3f;
+    font-size: 21px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 16px 0 6px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd5ca;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 15px;
+}
+
+.generate {
+    background: #2c5e3f;
+    color: white;
+    width: 100%;
+    font-weight: bold;
+}
+
+.result {
+    display: none;
+    background: #f7f8f3;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #dce5d9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.notice {
+    background: #fff7e5;
+    border-left: 4px solid #d5a342;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.source-link {
+    display: block;
+    padding: 14px;
+    margin: 10px 0;
+    background: #f1f5ef;
+    border-radius: 8px;
+    color: #2c5e3f;
+    text-decoration: none;
+}
+
+.source-link:hover {
+    background: #e4eee3;
+}
+
+footer {
+    text-align: center;
+    color: #777;
+    padding: 25px;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="../index.html">← 返回華語智慧備課平台</a>
+    <h1>教材比對資料庫</h1>
+    <div>整理華語教材資訊，協助教師規劃適合學生程度的教學內容。</div>
+</header>
+
+<main>
+
+<section class="card">
+    <h2>一、教材查詢</h2>
+
+    <label for="keyword">查詢關鍵字</label>
+    <input id="keyword" placeholder="例如：結果補語、熱鬧、把字句">
+
+    <label for="kind">查詢類型</label>
+    <select id="kind">
+        <option value="生詞">生詞</option>
+        <option value="語法">語法</option>
+        <option value="漢字">漢字</option>
+        <option value="教材">教材</option>
+    </select>
+
+    <label for="level">預計學生程度</label>
+    <select id="level">
+        <option>初級</option>
+        <option>中級</option>
+        <option>中高級</option>
+        <option>高級</option>
+        <option>尚未確定</option>
+    </select>
+
+    <label for="textbook">教材名稱</label>
+    <input id="textbook" placeholder="例如：當代中文課程">
+
+    <label for="notes">補充說明</label>
+    <textarea id="notes" placeholder="例如：想知道這個語法適合在哪個階段教學。"></textarea>
+
+    <button class="generate" onclick="generateSearch()">整理查詢需求</button>
+
+    <div class="result" id="searchResult"></div>
+</section>
+
+<section class="card">
+    <h2>二、官方資料查詢入口</h2>
+
+    <p>以下提供官方網站入口。請進入網站後，依照網站提供的資料查詢，不要將尚未確認的結果當成正式級別。</p>
+
+    <a class="source-link"
+       href="https://coct.naer.edu.tw/"
+       target="_blank"
+       rel="noopener noreferrer">
+       <strong>國家教育研究院</strong><br>
+       華語文能力基準相關資料查詢
+    </a>
+
+    <a class="source-link"
+       href="https://tocfl.edu.tw/"
+       target="_blank"
+       rel="noopener noreferrer">
+       <strong>華語文能力測驗 TOCFL</strong><br>
+       查詢華語文能力測驗官方資訊
+    </a>
+
+    <a class="source-link"
+       href="https://www.naer.edu.tw/"
+       target="_blank"
+       rel="noopener noreferrer">
+       <strong>國家教育研究院</strong><br>
+       查詢語言教育及相關研究資料
+    </a>
+
+    <div class="notice">
+        注意：華語文能力基準、TOCFL 等級與個別教材的單元安排並非完全相同，不可直接視為同一套分級制度。
+    </div>
+</section>
+
+<section class="card">
+    <h2>三、教材比較紀錄</h2>
+
+    <label for="book1">教材 A 名稱</label>
+    <input id="book1" placeholder="例如：教材 A">
+
+    <label for="content1">教材 A 的內容或頁數</label>
+    <textarea id="content1" placeholder="請輸入實際查閱到的生詞、語法或單元內容。"></textarea>
+
+    <label for="book2">教材 B 名稱</label>
+    <input id="book2" placeholder="例如：教材 B">
+
+    <label for="content2">教材 B 的內容或頁數</label>
+    <textarea id="content2" placeholder="請輸入實際查閱到的生詞、語法或單元內容。"></textarea>
+
+    <button class="generate" onclick="compareBooks()">產生教材比較提示詞</button>
+
+    <div class="result" id="compareResult"></div>
+    <button id="copyButton" onclick="copyComparison()" style="display:none;">
+        複製比較提示詞
+    </button>
+</section>
+
+<section class="card">
+    <h2>四、使用提醒</h2>
+
+    <div class="notice">
+        本工具不會自動確認教材的全部內容，也不會自行判定正式能力級別。請以實際教材、官方資料及教師查核結果為準。
+    </div>
+</section>
+
+</main>
+
+<footer>
+    華語智慧備課平台 Chinese AI Studio
+    <br>
+    AI 輔助備課，教師仍須確認資料來源與內容正確性。
+</footer>
+
+<script>
+function generateSearch() {
+    const keyword = document.getElementById("keyword").value.trim();
+
+    if (!keyword) {
+        alert("請輸入查詢關鍵字！");
+        return;
+    }
+
+    const kind = document.getElementById("kind").value;
+    const level = document.getElementById("level").value;
+    const textbook = document.getElementById("textbook").value || "未指定";
+    const notes = document.getElementById("notes").value || "無";
+
+    const prompt = `
+你是一位華語教材研究與教學設計助理。
+
+請協助整理以下查詢需求：
+
+查詢關鍵字：${keyword}
+查詢類型：${kind}
+學生程度：${level}
+教材名稱：${textbook}
+補充說明：${notes}
+
+請依照以下原則整理：
+1. 區分已查證資料與尚未確認的資訊。
+2. 不可自行編造教材名稱、單元、頁碼或能力級別。
+3. 不可將 TOCFL 等級直接等同於華語文能力基準級別。
+4. 若沒有可靠資料，請清楚標示「尚無法確認」。
+5. 提供可以實際查證的官方資料來源。
+6. 若涉及教材內容，請以實際教材資料為依據。
+
+請使用繁體中文輸出：
+一、查詢主題
+二、已知資訊
+三、尚待確認的資訊
+四、建議查詢的官方資料
+五、對華語教學的應用建議
+`;
+
+    document.getElementById("searchResult").textContent = prompt;
+    document.getElementById("searchResult").style.display = "block";
+}
+
+function compareBooks() {
+    const book1 = document.getElementById("book1").value.trim();
+    const book2 = document.getElementById("book2").value.trim();
+    const content1 = document.getElementById("content1").value.trim();
+    const content2 = document.getElementById("content2").value.trim();
+
+    if (!book1 || !book2 || !content1 || !content2) {
+        alert("請填寫兩本教材的名稱及實際查閱內容！");
+        return;
+    }
+
+    const prompt = `
+你是一位華語教材比較與教學設計助理。
+
+請根據教師提供的資料比較兩本華語教材。
+
+【教材 A】
+名稱：${book1}
+內容：${content1}
+
+【教材 B】
+名稱：${book2}
+內容：${content2}
+
+【比較原則】
+1. 只根據教師提供的資料進行比較。
+2. 不可自行補充未提供的單元、頁碼或教材內容。
+3. 缺少資料時，請標示「資料不足，無法判斷」。
+4. 區分教材事實與教學上的建議。
+
+【請整理以下項目】
+一、生詞內容比較
+二、語法內容比較
+三、教材情境與主題比較
+四、練習活動比較
+五、適合的教學對象與程度（資料足夠時才判斷）
+六、教師備課建議
+七、需要進一步查證的項目
+
+請使用繁體中文，並以表格呈現比較結果。
+`;
+
+    document.getElementById("compareResult").textContent = prompt;
+    document.getElementById("compareResult").style.display = "block";
+    document.getElementById("copyButton").style.display = "inline-block";
+}
+
+function copyComparison() {
+    const text = document.getElementById("compareResult").textContent;
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+            alert("比較提示詞已複製！");
+        }).catch(() => fallbackCopy(text));
+    } else {
+        fallbackCopy(text);
+    }
+}
+
+function fallbackCopy(text) {
+    const area = document.createElement("textarea");
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+    alert("內容已複製！");
+}
+</script>
+
+</body>
+</html>
