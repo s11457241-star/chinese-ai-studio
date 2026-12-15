@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>華語閱讀理解題目生成器</title>
+<style>
+:root {
+  --green:#2c5e3f;
+  --cream:#f7f5ed;
+  --light:#e8eee7;
+  --text:#29352d;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  padding:30px 16px;
+  background:var(--cream);
+  color:var(--text);
+  font-family:Arial,"Noto Sans TC",sans-serif;
+}
+.container {
+  max-width:850px;
+  margin:auto;
+  padding:30px;
+  background:white;
+  border-radius:18px;
+  box-shadow:0 5px 22px #0000000c;
+}
+h1 { color:var(--green); }
+.subtitle { color:#68766c; line-height:1.7; }
+label {
+  display:block;
+  margin:17px 0 7px;
+  font-weight:bold;
+}
+input,select,textarea {
+  width:100%;
+  padding:12px;
+  border:1px solid #d5ddd5;
+  border-radius:9px;
+  font-size:15px;
+  background:white;
+}
+textarea { min-height:120px; resize:vertical; }
+button {
+  border:0;
+  border-radius:9px;
+  padding:12px 20px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:18px;
+}
+.primary { background:var(--green); color:white; }
+.secondary { background:var(--light); color:var(--green); }
+.output {
+  margin-top:24px;
+  padding:20px;
+  border-radius:12px;
+  background:#f5f7f3;
+  border:1px solid #dce5dc;
+  white-space:pre-wrap;
+  line-height:1.8;
+  min-height:100px;
+  overflow-wrap:anywhere;
+}
+.note {
+  margin-top:20px;
+  padding:13px;
+  background:#fff8e8;
+  border-radius:9px;
+  color:#725d31;
+  font-size:13px;
+  line-height:1.7;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="container">
+  <h1>華語閱讀理解題目生成器</h1>
+  <p class="subtitle">
+    Chinese Reading Comprehension Generator｜根據教師提供的課文，設計不同類型與難度的閱讀理解練習。
+  </p>
+
+  <label>課文標題</label>
+  <input id="title" placeholder="例如：我的週末生活">
+
+  <label>貼上課文內容</label>
+  <textarea id="passage" placeholder="請在這裡貼上完整課文內容……"></textarea>
+
+  <label>學生華語程度</label>
+  <select id="level">
+    <option>零基礎入門</option>
+    <option>初級</option>
+    <option>中級</option>
+    <option>高級</option>
+  </select>
+
+  <label>題目類型</label>
+  <select id="type">
+    <option>選擇題</option>
+    <option>是非題</option>
+    <option>填空題</option>
+    <option>簡答題</option>
+    <option>詞語理解題</option>
+    <option>混合題型</option>
+  </select>
+
+  <label>閱讀理解重點</label>
+  <select id="focus">
+    <option>找出文章中的明確資訊</option>
+    <option>理解文章大意</option>
+    <option>理解人物與事件關係</option>
+    <option>推論文章內容</option>
+    <option>理解詞語在文章中的意思</option>
+    <option>綜合閱讀理解</option>
+  </select>
+
+  <label>預計題目數量</label>
+  <select id="count">
+    <option>5題</option>
+    <option>8題</option>
+    <option>10題</option>
+    <option>15題</option>
+  </select>
+
+  <label>其他教學需求</label>
+  <textarea id="extra" placeholder="例如：題目由簡單到困難、需要詳細解析、選項不要太相似"></textarea>
+
+  <button class="primary" onclick="generate()">產生閱讀理解提示詞</button>
+  <button class="secondary" onclick="copyOutput()">複製提示詞</button>
+
+  <div class="output" id="output">填寫課文資料後，按下「產生閱讀理解提示詞」，即可產生備課提示詞。</div>
+
+  <div class="note">
+    注意：本工具產生的是供生成式 AI 使用的提示詞，不會直接連接 AI 或自動判斷答案。所有題目與答案都必須回到原文核對，尤其是推論題，避免出現原文沒有根據的答案。
+  </div>
+</div>
+
+<script>
+function generate() {
+  const get = id => document.getElementById(id).value.trim();
+
+  const title = get("title");
+  const passage = get("passage");
+  const level = get("level");
+  const type = get("type");
+  const focus = get("focus");
+  const count = get("count");
+  const extra = get("extra");
+
+  if (!passage) {
+    document.getElementById("output").textContent =
+      "請先貼上課文內容，再產生提示詞。";
+    return;
+  }
+
+  const prompt = `你是一位具備第二語言教學知識的華語教師，請根據以下課文設計一份閱讀理解練習。
+
+【課文資料】
+課文標題：${title || "未提供"}
+學生程度：${level}
+題目類型：${type}
+閱讀理解重點：${focus}
+題目數量：${count}
+其他需求：${extra || "無"}
+
+【教師提供的課文】
+${passage}
+
+【設計要求】
+1. 題目必須以教師提供的課文為主要依據。
+2. 題目難度必須符合學生的華語程度。
+3. 題目應由簡單到困難排列。
+4. 題目內容要清楚，避免模糊或有多種答案的問法。
+5. 若為選擇題，每題提供四個選項，並確認只有一個最佳答案。
+6. 若為簡答題，提供清楚的參考答案。
+7. 題目應涵蓋指定的閱讀理解重點。
+8. 適當加入詞語理解及文章大意題。
+9. 推論題必須能從原文線索合理推導，不可只憑個人想像。
+10. 不要考查課文完全沒有提到的冷門知識。
+
+【事實查核要求】
+1. 每題答案都必須能在原文找到依據，或有清楚的推論線索。
+2. 不得自行增加課文中不存在的人物、事件、時間或地點。
+3. 不得把個人意見當成文章事實。
+4. 若原文資訊不足以支持某個問題，請不要出題。
+5. 題目與答案若有疑義，請標示「需教師確認」。
+6. 請在每題答案後標示原文依據或相關句子。
+
+【請依照以下格式輸出】
+一、閱讀教學目標
+二、課文內容重點整理
+三、閱讀理解題目
+四、正確答案
+五、每題答案解析與原文依據
+六、題目難度說明
+七、教師教學建議
+八、教師事實查核清單
+
+請使用繁體中文，內容清楚、方便教師修改後用於華語課堂。`;
+
+  document.getElementById("output").textContent = prompt;
+}
+
+function copyOutput() {
+  const text = document.getElementById("output").textContent;
+
+  if (!text || text.includes("填寫課文資料後")) {
+    alert("請先產生提示詞！");
+    return;
+  }
+
+  navigator.clipboard.writeText(text)
+    .then(() => alert("已複製提示詞！"))
+    .catch(() => alert("複製失敗，請手動選取文字複製。"));
+}
+</script>
+</body>
+</html>
