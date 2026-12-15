@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>資訊差學習單生成器｜華語 AI 備課室</title>
+<style>
+:root {
+  --green:#2c5e3f;
+  --cream:#f7f5ed;
+  --light:#e8eee7;
+  --text:#29352d;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  padding:30px 16px;
+  background:var(--cream);
+  color:var(--text);
+  font-family:Arial,"Noto Sans TC",sans-serif;
+}
+.container {
+  max-width:850px;
+  margin:auto;
+  background:white;
+  padding:30px;
+  border-radius:18px;
+  box-shadow:0 5px 22px #0000000c;
+}
+h1 { color:var(--green); margin-bottom:8px; }
+.subtitle { color:#68766c; margin-bottom:26px; }
+label {
+  display:block;
+  font-weight:bold;
+  margin:17px 0 7px;
+}
+input,select,textarea {
+  width:100%;
+  padding:12px;
+  border:1px solid #d5ddd5;
+  border-radius:9px;
+  font-size:15px;
+  background:#fff;
+}
+textarea { min-height:85px; resize:vertical; }
+button {
+  border:0;
+  border-radius:9px;
+  padding:12px 20px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:18px;
+}
+.primary { background:var(--green); color:white; }
+.secondary { background:var(--light); color:var(--green); }
+.output {
+  margin-top:24px;
+  padding:20px;
+  border-radius:12px;
+  background:#f5f7f3;
+  border:1px solid #dce5dc;
+  white-space:pre-wrap;
+  line-height:1.7;
+  min-height:100px;
+}
+.note {
+  margin-top:20px;
+  padding:13px;
+  background:#fff8e8;
+  border-radius:9px;
+  color:#725d31;
+  font-size:13px;
+  line-height:1.6;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>資訊差學習單生成器</h1>
+  <p class="subtitle">Information Gap Worksheet Generator｜設計需要學生互相溝通才能完成的華語任務。</p>
+
+  <label>教學主題</label>
+  <input id="topic" placeholder="例如：週末活動、問路、購物">
+
+  <label>學生程度</label>
+  <select id="level">
+    <option>初級</option>
+    <option>中級</option>
+    <option>高級</option>
+    <option>零基礎入門</option>
+  </select>
+
+  <label>學習者背景</label>
+  <input id="learner" placeholder="例如：成人外籍華語學習者">
+
+  <label>資訊差活動類型</label>
+  <select id="type">
+    <option>兩人配對：A、B 各有不同資訊</option>
+    <option>找出差異：比較兩張不同圖片或資料</option>
+    <option>完成表格：透過提問取得缺少的資訊</option>
+    <option>解決問題：交換線索完成任務</option>
+    <option>角色扮演：透過對話取得資訊</option>
+  </select>
+
+  <label>目標詞彙或語法</label>
+  <textarea id="language" placeholder="例如：星期幾、幾點、在哪裡、想要、可以"></textarea>
+
+  <label>活動情境</label>
+  <input id="context" placeholder="例如：兩位同學要一起安排週末旅行">
+
+  <label>預計活動時間</label>
+  <select id="duration">
+    <option>10分鐘</option>
+    <option>15分鐘</option>
+    <option>20分鐘</option>
+    <option>30分鐘</option>
+  </select>
+
+  <label>其他教學需求</label>
+  <textarea id="extra" placeholder="例如：句子要簡單、需要對話提示、適合初學者"></textarea>
+
+  <button class="primary" onclick="generate()">產生學習單設計提示詞</button>
+  <button class="secondary" onclick="copyOutput()">複製提示詞</button>
+
+  <div class="output" id="output">填寫上方資料後，按下「產生學習單設計提示詞」，即可產生備課提示詞。</div>
+
+  <div class="note">
+    提醒：本工具產生的是可交給生成式 AI 使用的提示詞，並非直接產生已完成的學習單。實際教材內容、詞彙及語法仍須由教師檢查，避免不正確或不符合學生程度的內容。
+  </div>
+</div>
+
+<script>
+function generate() {
+  const get = id => document.getElementById(id).value.trim();
+
+  const topic = get("topic");
+  const level = get("level");
+  const learner = get("learner");
+  const type = get("type");
+  const language = get("language");
+  const context = get("context");
+  const duration = get("duration");
+  const extra = get("extra");
+
+  if (!topic || !context) {
+    document.getElementById("output").textContent =
+      "請至少填寫「教學主題」和「活動情境」，再產生提示詞。";
+    return;
+  }
+
+  const prompt = `你是一位具備第二語言教學知識的華語教師，請根據以下條件設計一份資訊差（Information Gap）活動學習單。
+
+【教學設定】
+教學主題：${topic}
+學生程度：${level}
+學習者背景：${learner || "未指定"}
+活動類型：${type}
+目標詞彙或語法：${language || "請依照主題提出合適建議"}
+活動情境：${context}
+活動時間：${duration}
+其他需求：${extra || "無"}
+
+【設計要求】
+1. 清楚說明活動目標與學生需要完成的任務。
+2. 設計學生 A 與學生 B 兩份不同的資訊表，兩份資料必須互相補足。
+3. 不可以讓 A 或 B 單獨閱讀就能完成全部任務。
+4. 提供學生可以使用的提問句型與回答範例。
+5. 設計一份最後需要共同完成的答案表或任務成果。
+6. 提供教師的活動流程、時間分配及操作說明。
+7. 語言難度必須符合學生程度，避免使用尚未學過的複雜詞彙。
+8. 確保 A、B 兩份資料在邏輯上能夠互相對應，答案明確。
+9. 提供教師參考答案及可能出現的學生錯誤。
+10. 學習單應方便直接列印及使用。
+
+【事實查核要求】
+- 不得自行編造教材出處、官方級別或語法規則。
+- 若使用者未提供教材內容，請明確標示建議內容，而非宣稱是教材原文。
+- 不確定的語言知識請標示「需教師確認」。
+- 請檢查 A、B 資訊是否完整、是否真的需要互相詢問才能完成任務。
+
+請依序輸出：
+一、活動目標
+二、教師操作流程
+三、學生 A 學習單
+四、學生 B 學習單
+五、共同完成任務表
+六、參考答案
+七、教師檢核提醒`;
+
+  document.getElementById("output").textContent = prompt;
+}
+
+function copyOutput() {
+  const text = document.getElementById("output").textContent;
+  if (!text || text.includes("填寫上方資料")) {
+    alert("請先產生提示詞！");
+    return;
+  }
+  navigator.clipboard.writeText(text)
+    .then(() => alert("已複製提示詞！"))
+    .catch(() => alert("複製失敗，請手動選取文字複製。"));
+}
+</script>
+</body>
+</html>
